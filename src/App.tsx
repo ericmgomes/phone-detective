@@ -192,11 +192,7 @@ function App() {
                   : 'bg-[radial-gradient(circle_at_20%_10%,rgba(148,163,184,0.22),transparent_34%),linear-gradient(145deg,#0f172a,#111827_70%)] text-white'
       }`}
     >
-      <div className="pt-20">
-        <h1 className="text-3xl font-black leading-tight">{playerName}</h1>
-      </div>
-
-      <div className="mt-8 grid grid-cols-3 gap-4">
+      <div className="mt-28 grid grid-cols-3 gap-4">
         <button
           className="group flex flex-col items-center gap-2 text-center text-xs font-black"
           onClick={() => setPlayerView('chat')}
@@ -371,8 +367,8 @@ function App() {
       visibleLauraCount < (lauraHelpOffered ? 4 : 1);
 
     return (
-      <section className="grid h-full w-full grid-cols-[116px_1fr] bg-slate-950 text-white">
-        <aside className="min-h-0 border-r border-white/10 bg-slate-950 p-2">
+      <section className="grid h-full w-full min-h-0 grid-cols-[116px_1fr] overflow-hidden bg-slate-950 text-white">
+        <aside className="min-h-0 overflow-y-auto overscroll-contain border-r border-white/10 bg-slate-950 p-2">
           <p className="px-2 pb-2 pt-3 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-200">
             Conversas
           </p>
@@ -402,7 +398,7 @@ function App() {
           </div>
         </aside>
 
-        <div className="flex min-w-0 flex-col">
+        <div className="flex min-h-0 min-w-0 flex-col overflow-hidden">
           <div className="border-b border-white/10 px-4 py-3">
             <h2 className="truncate text-sm font-black">
               {chatThread === 'office' ? 'Escritório de Investigação' : 'Laura'}
@@ -412,7 +408,7 @@ function App() {
             </p>
           </div>
 
-          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
+          <div className="min-h-0 flex-1 space-y-3 overflow-y-scroll overscroll-contain p-3 pb-6">
             {activeMessages.map((message, index) => {
               const own = message.from === 'player';
               return (

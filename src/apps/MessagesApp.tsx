@@ -14,8 +14,8 @@ export function MessagesApp({ caseData, onDiscoverClue }: MessagesAppProps) {
     caseData.characters.find((character) => character.id === id)?.name ?? id;
 
   return (
-    <div className="grid h-full grid-cols-[126px_1fr] bg-slate-100 text-slate-950">
-      <div className="border-r border-slate-200 bg-white">
+    <div className="grid h-full min-h-0 grid-cols-[126px_1fr] overflow-hidden bg-slate-100 text-slate-950">
+      <div className="min-h-0 overflow-y-auto overscroll-contain border-r border-slate-200 bg-white">
         <div className="border-b border-slate-100 p-3">
           <h2 className="text-lg font-black">Chatly</h2>
           <p className="text-[11px] text-slate-500">Conversas recentes</p>
@@ -48,14 +48,14 @@ export function MessagesApp({ caseData, onDiscoverClue }: MessagesAppProps) {
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col">
+      <div className="flex min-h-0 min-w-0 flex-col overflow-hidden">
         {selectedThread ? (
           <>
             <div className="border-b border-slate-200 bg-white p-3">
               <h3 className="truncate text-sm font-black">{contactName(selectedThread.contactId)}</h3>
               <p className="text-[11px] text-slate-500">Toque nas mensagens para investigar</p>
             </div>
-            <div className="flex-1 space-y-3 overflow-y-auto bg-slate-100 p-3">
+            <div className="min-h-0 flex-1 space-y-3 overflow-y-scroll overscroll-contain bg-slate-100 p-3 pb-6">
               {selectedThread.messages.map((message) => {
                 const own = message.from === 'rafael';
                 return (

@@ -6,8 +6,7 @@ export function OfficePanel({ playerName }: OfficePanelProps) {
   const messages = [
     `Caso assumido, ${playerName}. Estou abrindo a mesa agora.`,
     'Contato da contratante compartilhado: Laura. Ela vai te explicar o que sabe, mas trate a versão dela como ponto de partida.',
-    'Acesso Fantasma ativo. O espelho do aparelho de Rafael aparece como um app separado no seu celular.',
-    'Seu pagamento fictício de triagem fica retido até você enviar uma conclusão. Bônus se a conclusão encaixar todas as evidências.',
+    'AcessoPhone ativo. O aparelho de Rafael aparece como um app separado no seu celular.',
   ];
 
   return (

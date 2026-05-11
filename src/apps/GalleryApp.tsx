@@ -25,7 +25,7 @@ export function GalleryApp({ caseData, onDiscoverClue }: GalleryAppProps) {
           onClick={() => setSelected(null)}
           type="button"
         >
-          Voltar para PicBox
+          Voltar para Fotos
         </button>
         <button
           className="flex flex-1 flex-col p-4 text-left"
@@ -48,7 +48,7 @@ export function GalleryApp({ caseData, onDiscoverClue }: GalleryAppProps) {
 
   return (
     <div className="h-full overflow-y-auto bg-slate-100 p-4 text-slate-950">
-      <h2 className="text-2xl font-black">PicBox</h2>
+      <h2 className="text-2xl font-black">Fotos</h2>
       <p className="text-sm text-slate-500">Fotos e capturas salvas</p>
       <div className="mt-4 grid grid-cols-2 gap-3">
         {caseData.gallery.map((item) => (

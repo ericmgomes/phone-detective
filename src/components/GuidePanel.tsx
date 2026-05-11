@@ -18,12 +18,12 @@ export function GuidePanel({ caseData }: GuidePanelProps) {
     {
       id: 'g3',
       body:
-        'Depois compare horários no celular. Chatly, CallLog e PicBox costumam entregar contradições pequenas.',
+        'Depois compare horários no celular. Mensagens, Chamadas e Fotos costumam entregar contradições pequenas.',
     },
     {
       id: 'g4',
       body:
-        'Quando algo parecer óbvio demais, procure contexto em Mailbox, Loop e Vault antes de fechar a história.',
+        'Quando algo parecer óbvio demais, procure contexto em E-mails, Rede e Arquivos antes de fechar a história.',
     },
     {
       id: 'g5',

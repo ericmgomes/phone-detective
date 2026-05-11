@@ -17,7 +17,7 @@ export function NotesApp({ caseData, onDiscoverClue }: NotesAppProps) {
           onClick={() => setSelected(null)}
           type="button"
         >
-          Voltar para Notes
+          Voltar para Notas
         </button>
         <button
           className="h-[86%] w-full rounded-3xl bg-yellow-100 p-5 text-left shadow-inner ring-1 ring-amber-200"
@@ -34,7 +34,7 @@ export function NotesApp({ caseData, onDiscoverClue }: NotesAppProps) {
 
   return (
     <div className="h-full overflow-y-auto bg-amber-50 p-4 text-slate-950">
-      <h2 className="text-2xl font-black">Notes</h2>
+      <h2 className="text-2xl font-black">Notas</h2>
       <p className="text-sm text-amber-800">Anotacoes pessoais</p>
       <div className="mt-5 space-y-3">
         {caseData.notes.map((note) => (

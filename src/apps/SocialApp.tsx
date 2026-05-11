@@ -14,8 +14,7 @@ const imageStyles: Record<SocialPost['imageTone'], string> = {
 export function SocialApp({ caseData, onDiscoverClue }: SocialAppProps) {
   return (
     <div className="h-full overflow-y-auto bg-zinc-950 p-4 text-white">
-      <h2 className="text-2xl font-black">Loop</h2>
-      <p className="text-sm text-zinc-400">Rede social fictícia</p>
+      <h2 className="text-2xl font-black">Rede</h2>
 
       <div className="mt-5 space-y-4">
         {caseData.socialPosts.map((post) => (

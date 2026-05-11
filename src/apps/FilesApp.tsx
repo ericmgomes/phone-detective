@@ -46,7 +46,7 @@ export function FilesApp({
           onClick={() => setSelected(null)}
           type="button"
         >
-          Voltar para Vault
+          Voltar para Arquivos
         </button>
         <div className="flex-1 p-4">
           <h2 className="text-2xl font-black">{selected.name}</h2>
@@ -86,7 +86,7 @@ export function FilesApp({
 
   return (
     <div className="h-full overflow-y-auto bg-slate-100 p-4 text-slate-950">
-      <h2 className="text-2xl font-black">Vault</h2>
+      <h2 className="text-2xl font-black">Arquivos</h2>
       <p className="text-sm text-slate-500">Arquivos locais</p>
       <div className="mt-5 space-y-3">
         {caseData.files.map((file) => (

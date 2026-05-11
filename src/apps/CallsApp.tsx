@@ -16,7 +16,7 @@ export function CallsApp({ caseData, onDiscoverClue }: CallsAppProps) {
 
   return (
     <div className="h-full overflow-y-auto bg-white p-4 text-slate-950">
-      <h2 className="text-2xl font-black">CallLog</h2>
+      <h2 className="text-2xl font-black">Chamadas</h2>
       <p className="text-sm text-slate-500">Histórico de chamadas</p>
       <div className="mt-5 space-y-3">
         {caseData.calls.map((call) => {

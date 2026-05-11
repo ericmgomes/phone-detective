@@ -17,7 +17,7 @@ export function MailApp({ caseData, onDiscoverClue }: MailAppProps) {
           onClick={() => setSelected(null)}
           type="button"
         >
-          Voltar para Mailbox
+          Voltar para E-mails
         </button>
         <button
           className="flex-1 p-5 text-left"
@@ -39,7 +39,7 @@ export function MailApp({ caseData, onDiscoverClue }: MailAppProps) {
 
   return (
     <div className="h-full overflow-y-auto bg-slate-50 p-4 text-slate-950">
-      <h2 className="text-2xl font-black">Mailbox</h2>
+      <h2 className="text-2xl font-black">E-mails</h2>
       <p className="text-sm text-slate-500">E-mails do aparelho fictício</p>
       <div className="mt-5 space-y-3">
         {caseData.emails.map((email) => (

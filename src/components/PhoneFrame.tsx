@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useCurrentTime } from '../hooks/useCurrentTime';
 import type { AppName } from '../types/game';
 import type { ThemeName } from './ThemeSelector';
 
@@ -20,11 +21,27 @@ const shellByTheme: Record<ThemeName, string> = {
   dark: 'border-slate-700 bg-slate-950',
 };
 
+function BatteryBar({ level = 74 }: { level?: number }) {
+  return (
+    <span className="flex items-center gap-1">
+      <span className="h-3 w-7 rounded-[0.25rem] border border-white/70 p-[2px]">
+        <span
+          className="block h-full rounded-[0.15rem] bg-emerald-300"
+          style={{ width: `${level}%` }}
+        />
+      </span>
+      <span className="h-1.5 w-[2px] rounded-r bg-white/70" />
+    </span>
+  );
+}
+
 export function PhoneFrame({
   children,
   onHome,
   theme = 'dark',
 }: PhoneFrameProps) {
+  const time = useCurrentTime();
+
   return (
     <section
       className={`relative mx-auto flex h-[760px] max-h-[92vh] w-full max-w-[390px] flex-col rounded-[2.6rem] border p-3 shadow-phone transition-colors ${shellByTheme[theme]}`}
@@ -32,9 +49,9 @@ export function PhoneFrame({
       <div className="pointer-events-none absolute left-1/2 top-2 z-20 h-7 w-28 -translate-x-1/2 rounded-b-2xl bg-slate-950" />
       <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-[2rem] bg-slate-900 ring-1 ring-white/10">
         <header className="z-10 flex h-14 items-end justify-between bg-slate-950/70 px-5 pb-2 text-white backdrop-blur">
-          <span className="text-xs font-semibold">22:18</span>
+          <span className="text-xs font-semibold">{time}</span>
           <span className="h-1.5 w-16 rounded-full bg-white/25" />
-          <span className="text-xs font-semibold">74%</span>
+          <BatteryBar />
         </header>
 
         <main className="min-h-0 flex-1 overflow-hidden">{children}</main>

@@ -72,6 +72,26 @@ button:disabled {
   color: #9d174d !important;
 }
 
+.theme-rose .player-settings,
+.theme-rose .player-settings p,
+.theme-rose .player-settings h1,
+.theme-rose .player-settings h2,
+.theme-rose .player-settings h3,
+.theme-rose .player-settings span,
+.theme-rose .player-settings label {
+  color: inherit;
+}
+
+.theme-rose .player-settings .text-cyan-200,
+.theme-rose .player-settings .text-slate-400,
+.theme-rose .player-settings .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.theme-rose .player-settings .text-slate-950 {
+  color: #020617 !important;
+}
+
 .theme-rose .bg-white\/10,
 .theme-rose .bg-white\/5,
 .theme-rose .bg-slate-950\/60,

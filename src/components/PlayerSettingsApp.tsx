@@ -26,7 +26,7 @@ export function PlayerSettingsApp({
   const [draftName, setDraftName] = useState(playerName);
 
   return (
-    <section className="flex h-full flex-col bg-slate-950 p-4 text-white">
+    <section className="player-settings flex h-full flex-col bg-slate-950 p-4 text-white">
       <div className="border-b border-white/10 pb-4">
         <p className="text-xs uppercase tracking-[0.22em] text-cyan-200">Ajustes</p>
         <h1 className="mt-1 text-2xl font-black">Meu perfil</h1>

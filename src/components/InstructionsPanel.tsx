@@ -10,12 +10,12 @@ type InstructionsPanelProps = {
   decision: 'none' | 'accepted' | 'declined';
   hadDeclined: boolean;
   onNameChange: (name: string) => void;
-  onColorAnswer: (color: string) => void;
   onThemeChange: (theme: ThemeName) => void;
   onProfileSubmit: () => void;
   onAccept: () => void;
   onDecline: () => void;
   onContinue: () => void;
+  instantMode?: boolean;
 };
 
 const randomDelay = (min: number, max: number) =>
@@ -27,31 +27,16 @@ export function InstructionsPanel({
   decision,
   hadDeclined,
   onNameChange,
-  onColorAnswer,
-  onThemeChange,
   onProfileSubmit,
   onAccept,
   onDecline,
   onContinue,
+  instantMode = false,
 }: InstructionsPanelProps) {
-  const [setupStep, setSetupStep] = useState<'name' | 'color'>('name');
-  const [draft, setDraft] = useState('');
-  const [visibleIntroCount, setVisibleIntroCount] = useState(0);
-  const [visibleColorCount, setVisibleColorCount] = useState(0);
-  const [visibleOfficeCount, setVisibleOfficeCount] = useState(0);
-  const [colorAnswer, setColorAnswer] = useState('');
-  const setupBottomRef = useRef<HTMLDivElement | null>(null);
-  const officeBottomRef = useRef<HTMLDivElement | null>(null);
-
   const introMessages = [
     'Você ainda usa esse número?',
     'Preciso confirmar com quem estou falando antes de mandar os detalhes.',
     'Me confirma seu primeiro nome?',
-  ];
-
-  const colorMessages = [
-    `Certo, ${playerName}. Seu perfil ainda está ativo no nosso cadastro.`,
-    'Pra ter certeza de que é você mesmo: qual era a cor combinada no relatório do caso Mirante?',
   ];
 
   const baseMessages = [
@@ -67,19 +52,18 @@ export function InstructionsPanel({
       body:
         'Uma cliente chamada Laura pediu análise urgente. Ela acha que o namorado mentiu sobre sexta à noite, mas não quer confrontar ninguém sem entender os fatos.',
     },
-    {
-      id: 'm4',
-      from: 'office',
-      body:
-        'Pagamento aprovado: R$ 480,00 fictícios pela triagem inicial. Se você aceitar, eu libero o contato dela e o espelho remoto do aparelho de Rafael.',
-    },
-    {
-      id: 'm5',
-      from: 'office',
-      body:
-        'O vírus Fantasma já está ativo no aparelho dele. Você alterna entre este chat, Laura e o espelho do celular investigado.',
-    },
   ];
+
+  const ghostReadyMessage = {
+    from: 'office',
+    body:
+      'O AcessoPhone já está ativo no aparelho dele. Você alterna entre este chat, Laura e o celular investigado.',
+  };
+  const batteryWarningMessage = {
+    from: 'office',
+    body:
+      'A bateria do aparelho dele está baixa. Se descarregar, o acesso cai e você vai ter que concluir com o que já tiver encontrado.',
+  };
 
   const officeMessages =
     decision === 'accepted'
@@ -109,8 +93,10 @@ export function InstructionsPanel({
             body:
               'Perfeito. Obrigado por pegar esse serviço. Estou compartilhando o contato da Laura e liberando o acesso ao aparelho de Rafael agora.',
           },
+          { id: hadDeclined ? 'm11' : 'm8', ...ghostReadyMessage },
+          { id: hadDeclined ? 'm12' : 'm9', ...batteryWarningMessage },
           {
-            id: hadDeclined ? 'm11' : 'm8',
+            id: hadDeclined ? 'm13' : 'm10',
             from: 'office',
             body: 'Contato compartilhado: Laura',
             contact: 'laura',
@@ -135,69 +121,52 @@ export function InstructionsPanel({
           ]
         : baseMessages;
 
+  const [draft, setDraft] = useState('');
+  const [visibleIntroCount, setVisibleIntroCount] = useState(
+    instantMode && !profileReady ? introMessages.length : 0,
+  );
+  const [visibleOfficeCount, setVisibleOfficeCount] = useState(
+    instantMode && profileReady ? officeMessages.length : 0,
+  );
+  const setupBottomRef = useRef<HTMLDivElement | null>(null);
+  const officeBottomRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
+    if (instantMode) {
+      if (!profileReady) setVisibleIntroCount(introMessages.length);
+      return;
+    }
     if (profileReady || visibleIntroCount >= introMessages.length) return;
     const timer = window.setTimeout(
       () => setVisibleIntroCount((current) => current + 1),
       randomDelay(visibleIntroCount === 0 ? 500 : 850, visibleIntroCount === 0 ? 1100 : 1900),
     );
     return () => window.clearTimeout(timer);
-  }, [profileReady, visibleIntroCount]);
-
-  useEffect(() => {
-    if (profileReady || setupStep !== 'color') return;
-    setVisibleColorCount(0);
-  }, [profileReady, setupStep, playerName]);
-
-  useEffect(() => {
-    if (profileReady || setupStep !== 'color' || visibleColorCount >= colorMessages.length) return;
-    const timer = window.setTimeout(
-      () => setVisibleColorCount((current) => current + 1),
-      randomDelay(700, 2100),
-    );
-    return () => window.clearTimeout(timer);
-  }, [profileReady, setupStep, visibleColorCount, colorMessages.length]);
+  }, [instantMode, profileReady, visibleIntroCount, introMessages.length]);
 
   useEffect(() => {
     if (!profileReady) return;
-    setVisibleOfficeCount(0);
-  }, [profileReady]);
+    setVisibleOfficeCount(instantMode ? officeMessages.length : 0);
+  }, [instantMode, officeMessages.length, profileReady]);
 
   useEffect(() => {
+    if (instantMode) {
+      if (profileReady) setVisibleOfficeCount(officeMessages.length);
+      return;
+    }
     if (!profileReady || visibleOfficeCount >= officeMessages.length) return;
     const timer = window.setTimeout(
       () => setVisibleOfficeCount((current) => current + 1),
       randomDelay(visibleOfficeCount === 0 ? 500 : 850, visibleOfficeCount === 0 ? 1200 : 2300),
     );
     return () => window.clearTimeout(timer);
-  }, [profileReady, visibleOfficeCount, officeMessages.length]);
+  }, [instantMode, profileReady, visibleOfficeCount, officeMessages.length]);
 
   const submitSetupMessage = () => {
     const value = draft.trim();
     if (!value) return;
 
-    if (setupStep === 'name') {
-      onNameChange(value);
-      setDraft('');
-      setSetupStep('color');
-      return;
-    }
-
-    const normalized = value.toLowerCase();
-    if (normalized.includes('azul')) onThemeChange('blue');
-    else if (normalized.includes('verde')) onThemeChange('green');
-    else if (normalized.includes('roxo') || normalized.includes('lilás') || normalized.includes('lilas')) {
-      onThemeChange('purple');
-    } else if (normalized.includes('amarelo') || normalized.includes('dourado')) {
-      onThemeChange('yellow');
-    } else if (normalized.includes('preto') || normalized.includes('cinza')) {
-      onThemeChange('dark');
-    } else {
-      onThemeChange('rose');
-    }
-
-    setColorAnswer(value);
-    onColorAnswer(value);
+    onNameChange(value);
     setDraft('');
     onProfileSubmit();
   };
@@ -208,19 +177,16 @@ export function InstructionsPanel({
     </div>
   );
 
-  const canTypeName = setupStep === 'name' && visibleIntroCount >= introMessages.length;
-  const canTypeColor = setupStep === 'color' && visibleColorCount >= colorMessages.length;
-  const canUseInput = canTypeName || canTypeColor;
+  const canUseInput = visibleIntroCount >= introMessages.length;
   const showSetupTyping =
-    !profileReady &&
-    ((setupStep === 'name' && visibleIntroCount < introMessages.length) ||
-      (setupStep === 'color' && visibleColorCount < colorMessages.length));
-  const showOfficeTyping = profileReady && visibleOfficeCount < officeMessages.length;
+    !instantMode && !profileReady && visibleIntroCount < introMessages.length;
+  const showOfficeTyping =
+    !instantMode && profileReady && visibleOfficeCount < officeMessages.length;
   const officeDone = visibleOfficeCount >= officeMessages.length;
 
   useEffect(() => {
     setupBottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }, [visibleIntroCount, visibleColorCount, playerName, setupStep]);
+  }, [visibleIntroCount, playerName]);
 
   useEffect(() => {
     officeBottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -249,14 +215,6 @@ export function InstructionsPanel({
               <div className="ml-auto max-w-[88%] rounded-2xl bg-cyan-600 px-4 py-3 text-sm font-bold text-white">
                 {playerName}
               </div>
-              {colorMessages.slice(0, visibleColorCount).map((message) => (
-                <div
-                  className="max-w-[88%] rounded-2xl bg-white px-4 py-3 text-sm leading-relaxed text-slate-950"
-                  key={message}
-                >
-                  {message}
-                </div>
-              ))}
             </>
           ) : null}
 
@@ -272,7 +230,7 @@ export function InstructionsPanel({
             onKeyDown={(event) => {
               if (event.key === 'Enter') submitSetupMessage();
             }}
-            placeholder={setupStep === 'name' ? 'Digite seu nome' : 'Digite a cor combinada'}
+            placeholder="Digite seu nome"
             value={draft}
           />
           <button
@@ -306,17 +264,6 @@ export function InstructionsPanel({
         ))}
         <div className="ml-auto max-w-[88%] rounded-2xl bg-cyan-600 px-4 py-3 text-sm font-bold text-white">
           {playerName}
-        </div>
-        {colorMessages.map((message) => (
-          <div
-            className="max-w-[88%] rounded-2xl bg-white px-4 py-3 text-sm leading-relaxed text-slate-950"
-            key={message}
-          >
-            {message}
-          </div>
-        ))}
-        <div className="ml-auto max-w-[88%] rounded-2xl bg-cyan-600 px-4 py-3 text-sm font-bold text-white">
-          {colorAnswer}
         </div>
         <div className="max-w-[88%] rounded-2xl bg-white px-4 py-3 text-sm leading-relaxed text-slate-950">
           ok {playerName}. então. somos nós. eu precisava garantir que estava falando com você
